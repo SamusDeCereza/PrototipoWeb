@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import gsap from "gsap";
+
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export default function Home() {
@@ -12,6 +13,39 @@ export default function Home() {
   };
 
   
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const elements = document.querySelectorAll(".fade-in");
+
+    elements.forEach((el) => {
+      gsap.fromTo(
+        el,
+        {
+          opacity: 0,
+          y: 40, // opcional (da efecto más pro)
+        },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          ease: "power2.out",
+
+          scrollTrigger: {
+            trigger: el,
+            start: "top 80%", // cuando entra en pantalla
+            toggleActions: "play none none none",
+          },
+        }
+      );
+    });
+
+    return () => {
+      ScrollTrigger.getAll().forEach(t => t.kill());
+    };
+
+  }, []);
+
   return (
     <main className="m-0 p-0 w-full h-full max-w-screen! relative" id="gallery-container">
 
@@ -64,23 +98,23 @@ export default function Home() {
 
       <section id="inicio" className="relative w-full max-w-screen h-[30vh] lg:h-[70vh] overflow-hidden">
         <img src="/img/photo1.webp" alt="" className="min-w-[1000px] w-full lg:min-h-full absolute -bottom-full left-1/2 -translate-x-1/2 lg:translate-none lg:bottom-0 lg:left-0"/>
-        <div className="w-full h-full bg-linear-to-b from-transparent from-40% to-base-200 absolute top-0 left-0"></div>
+        <div className="w-full h-full bg-linear-to-b from-transparent from-40% to-base-200 absolute top-0 left-0 fade-in"></div>
       </section>
 
       <section className="px-4 lg:px-15 lg:pt-0 pt-10">
         <article className="list justify-center items-center gap-5">
-          <h1 className="font-anton -skew-x-5 text-5xl lg:text-7xl text-center tracking-widest hidden lg:block">RouteMind AI</h1>
-          <h1 className="font-anton -skew-x-5 text-5xl lg:text-7xl text-center tracking-widest block lg:hidden">Route <br />Mind AI</h1>
+          <h1 className="font-anton -skew-x-5 text-5xl lg:text-7xl text-center tracking-widest hidden lg:block fade-in">RouteMind AI</h1>
+          <h1 className="font-anton -skew-x-5 text-5xl lg:text-7xl text-center tracking-widest block lg:hidden fade-in">Route <br />Mind AI</h1>
 
-          <h2 className="text-center font-semibold text-xl">Entregas más rapidas, rutas inteligentes.</h2>
+          <h2 className="text-center font-semibold text-xl fade-in">Entregas más rapidas, rutas inteligentes.</h2>
 
-          <p className="text-center text-lg">
+          <p className="text-center text-lg fade-in">
             RouteMind AI analiza múltiples variables como tráfico, distancia, prioridades de entrega y capacidad de carga para generar rutas optimizadas automáticamente.
               <br />
             Todo esto sucede en tiempo real, permitiéndote adaptarte a cambios inesperados sin afectar tu operación.
           </p>
 
-          <div className="w-fit flex-0">
+          <div className="w-fit flex-0 fade-in">
             <button className="btn btn-primary px-12 py-6">Demostración</button>
           </div>
         </article>
@@ -88,10 +122,10 @@ export default function Home() {
 
       <section className="mt-20 px-4" id="beneficios">
         <article>
-          <h2 className="font-anton -skew-x-5 text-4xl text-center tracking-widest opacity-85">Te ayudaremos a optimizar tus rutas.</h2>
+          <h2 className="fade-in font-anton -skew-x-5 text-4xl text-center tracking-widest opacity-85">Te ayudaremos a optimizar tus rutas.</h2>
 
           <div className="w-full flex flex-wrap justify-evenly gap-10 lg:gap-0 mt-10 lg:mt-20">
-            <div className="w-11/12 lg:w-3/12 list items-center lg:items-start text-center lg:text-left gap-5">
+            <div className="w-11/12 lg:w-3/12 list items-center lg:items-start text-center lg:text-left gap-5 fade-in">
 
               <img src="/svg/timer.svg" alt="" className="size-15"/>
 
@@ -103,7 +137,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="w-11/12 lg:w-3/12 list items-center lg:items-start text-center lg:text-left gap-5">
+            <div className="w-11/12 lg:w-3/12 list items-center lg:items-start text-center lg:text-left gap-5 fade-in">
 
               <img src="/svg/package.svg" alt="" className="size-15"/>
 
@@ -115,7 +149,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="w-11/12 lg:w-3/12 list items-center lg:items-start text-center lg:text-left gap-5">
+            <div className="w-11/12 lg:w-3/12 list items-center lg:items-start text-center lg:text-left gap-5 fade-in">
 
               <img src="/svg/lightBulb.svg" alt="" className="size-15"/>
 
@@ -132,13 +166,13 @@ export default function Home() {
 
       <section className="bg-base-300 mt-10 py-10  list items-center gap-10 px-4 lg:px-15" id="queEs">
         <article className="">
-          <h2 className="font-anton -skew-x-5 text-4xl text-center tracking-widest opacity-85">¿Qué es?</h2>
-          <p className="text-center mt-5 text-lg">
+          <h2 className="font-anton -skew-x-5 text-4xl text-center tracking-widest opacity-85 fade-in">¿Qué es?</h2>
+          <p className="text-center mt-5 text-lg fade-in">
                 RouteMind AI es un agente inteligente que optimiza rutas de entrega mediante <br /> reglas de negocio, restricciones operativas y análisis lógico.
           </p>
         </article>
 
-        <div className="relative w-full lg:w-6/12 overflow-hidden">
+        <div className="relative w-full lg:w-6/12 overflow-hidden fade-in">
           <img src="/img/routeMind1.jpeg" alt="" className="rounded-2xl shadow-3xl"/>
         </div>
       </section>
@@ -154,8 +188,8 @@ export default function Home() {
 
           <div className="col-span-12 lg:col-span-6 px-4 lg:px-15 flex flex-wrap items-center">
             <div className="list gap-5">
-                <h2 className="w-full font-anton -skew-x-5 text-4xl text-center tracking-widest opacity-85">Integración a la medida</h2>
-                <p className="text-lg text-center">
+                <h2 className="fade-in w-full font-anton -skew-x-5 text-4xl text-center tracking-widest opacity-85">Integración a la medida</h2>
+                <p className="fade-in text-lg text-center">
                   Conecta RouteMind AI con tus sistemas actuales sin complicaciones.
                   Nuestra plataforma se adapta a tu flujo de trabajo para que puedas empezar a optimizar desde el primer día.
                 </p>
@@ -254,34 +288,34 @@ export default function Home() {
 
       <section className="bg-base-300 w-full" id="contacto">
         <article className="list items-center py-10 gap-5 px-4 lg:px-10">
-          <h2 className=" font-anton -skew-x-5 text-4xl text-left tracking-widest opacity-85 w-fit px-4 lg:px-15">Contáctanos</h2>
-          <p className="text-lg text-center"> 
+          <h2 className="fade-in font-anton -skew-x-5 text-4xl text-left tracking-widest opacity-85 w-fit px-4 lg:px-15">Contáctanos</h2>
+          <p className="text-lg text-center fade-in"> 
             ¿Listo para optimizar tus rutas y llevar tu logística al siguiente nivel?
     Déjanos tus datos y uno de nuestros especialistas se pondrá en contacto contigo para mostrarte cómo RouteMind AI puede adaptarse a tu operación.
           </p>
 
           <form action="" className="lg:grid list g:grid-cols-2 gap-5">
-            <label htmlFor="" className="">
+            <label htmlFor="" className="fade-in">
               <p className="font-semibold">NOMBRE*</p>
               <input type="text" maxLength={40} required className="input rounded-sm!"/>
             </label>
 
-            <label htmlFor="">
-              <p className="font-semibold">EMAIL*</p>
+            <label htmlFor="" className="fade-in">
+              <p className="font-semibold ">EMAIL*</p>
               <input type="email" maxLength={40} required className="input rounded-sm!"/>
             </label>
 
-            <label htmlFor="">
+            <label htmlFor="" className="fade-in">
               <p className="font-semibold">TELEFONO*</p>
               <input type="tel" maxLength={40} required className="input rounded-sm!"/>
             </label>
 
-            <label htmlFor="">
+            <label htmlFor="" className="fade-in">
               <p className="font-semibold">MENSAJE*</p>
               <textarea name="" id="" required maxLength={255} className="textarea rounded-sm!"></textarea>
             </label>
 
-            <div className="col-span-2 row-span-2 flex justify-center">
+            <div className="col-span-2 row-span-2 flex justify-center fade-in">
                 <input type="submit" className="bg-primary rounded-xl text-primary-content shadow-lg px-12 py-3! font-semibold" value={"Enviar"}/>
             </div>
           </form>
