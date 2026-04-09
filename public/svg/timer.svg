@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="4.7624998mm"
+   height="5.5562501mm"
+   viewBox="0 0 4.7624998 5.5562501"
+   version="1.1"
+   id="svg1"
+   xml:space="preserve"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+     id="defs1"><linearGradient
+       id="linearGradient7"><stop
+         style="stop-color:#bc3da0;stop-opacity:1;"
+         offset="0"
+         id="stop7" /><stop
+         style="stop-color:#e50006;stop-opacity:0;"
+         offset="1"
+         id="stop8" /></linearGradient><linearGradient
+       xlink:href="#linearGradient7"
+       id="linearGradient8"
+       x1="120"
+       y1="-500"
+       x2="840"
+       y2="-500"
+       gradientUnits="userSpaceOnUse" /><linearGradient
+       xlink:href="#linearGradient7"
+       id="linearGradient10"
+       gradientUnits="userSpaceOnUse"
+       x1="120"
+       y1="-500"
+       x2="840"
+       y2="-500" /></defs><g
+     id="layer1"
+     transform="translate(-78.199061,-151.80061)"><g
+       style="fill:url(#linearGradient8)"
+       id="g3"
+       transform="matrix(0.00661458,0,0,0.00661458,77.405316,157.88602)"><path
+         d="m 360,-840 v -80 h 240 v 80 z m 80,440 h 80 v -240 h -80 z m -99.5,291.5 Q 275,-137 226,-186 177,-235 148.5,-300.5 120,-366 120,-440 120,-514 148.5,-579.5 177,-645 226,-694 275,-743 340.5,-771.5 406,-800 480,-800 q 62,0 119,20 57,20 107,58 l 56,-56 56,56 -56,56 q 38,50 58,107 20,57 20,119 0,74 -28.5,139.5 Q 783,-235 734,-186 685,-137 619.5,-108.5 554,-80 480,-80 406,-80 340.5,-108.5 Z M 678,-242 q 82,-82 82,-198 0,-116 -82,-198 -82,-82 -198,-82 -116,0 -198,82 -82,82 -82,198 0,116 82,198 82,82 198,82 116,0 198,-82 z M 480,-440 Z"
+         id="path1-7"
+         style="fill:url(#linearGradient10)" /></g></g></svg>
